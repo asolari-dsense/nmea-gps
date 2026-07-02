@@ -1,13 +1,13 @@
-from gps_nmea import GPS_connector
+from gps_nmea import GPSConnector
 
 
 def test_latitude_conversion():
-    lat = GPS_connector.get_latitude_degrees("3453.7005", "S")
+    lat = GPSConnector.get_latitude_degrees("3453.7005", "S")
     assert lat == -34.89500833333334
 
 
 def test_longitude_conversion():
-    lon = GPS_connector.get_longitude_degrees("05604.9932", "W")
+    lon = GPSConnector.get_longitude_degrees("05604.9932", "W")
     assert lon == -56.08322
 
 
@@ -29,7 +29,7 @@ def test_gga_integrity_valid():
         "",
         "*78",
     ]
-    assert GPS_connector.check_gga_integrity(line) is True
+    assert GPSConnector.check_gga_integrity(line) is True
 
 
 def test_gga_integrity_invalid_lat():
@@ -50,4 +50,4 @@ def test_gga_integrity_invalid_lat():
         "",
         "*78",
     ]
-    assert GPS_connector.check_gga_integrity(line) is False
+    assert GPSConnector.check_gga_integrity(line) is False

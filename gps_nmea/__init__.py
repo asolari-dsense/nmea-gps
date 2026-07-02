@@ -1,4 +1,4 @@
-from .connector import GPS_connector
+from .connector import GPSConnector
 
 __version__ = "0.1.0"
-__all__ = ["GPS_connector"]
+__all__ = ["GPSConnector"]
